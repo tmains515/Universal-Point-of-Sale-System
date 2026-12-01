@@ -74,8 +74,6 @@ mat-tab-group {
 
 	display: flex;
 	flex-direction: column;
-	/* Same footprint as <add-card-component>'s :host, so the grid stays even.
-	   flex: none stops the wrapping row from shrinking one and not the other. */
 	flex: none;
 	width: 15rem;
 	height: 11rem;
@@ -83,4 +81,17 @@ mat-tab-group {
 	border-style: solid;
 	cursor: pointer;
 	transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.store_card_header {
+	display: block;
+	font-size: 2rem;
+	line-height: 1.2;
+	justify-content: space-around;
+	transition: transform 0.2s ease;
+
+}
+
+.store_card:hover {
+	transform: scale(1.05);
 }

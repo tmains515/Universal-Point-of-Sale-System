@@ -9,4 +9,12 @@ public class DashboardRepository(AppDbContext db)
     public Task<List<Store>> GetAllUserStores(string userId) => 
         db.Stores.AsNoTracking()
                  .Where(s => s.User.Id == userId).ToListAsync();
+
+    public async Task<Store> AddStore(Store store)
+    {
+        db.Stores.Add(store);
+        await db.SaveChangesAsync();
+        return store;
+    }
+    
 }

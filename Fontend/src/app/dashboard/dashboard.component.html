@@ -5,13 +5,14 @@
 			<mat-tab label="Stores">
 				<div class="content">
 					@for (store of stores(); track store.id){
-						<mat-card class="store_card" appearance="outlined">
+						<mat-card class="store_card" appearance="outlined" (click)="this.openDialog()"  [routerLink]="['/dashboard', store]" >
 							<mat-card-content >
-								<mat-card-title> {{ store.storeName }} </mat-card-title>
+								<mat-card-title class="store_card_header"> {{ store.storeName }} </mat-card-title>
+								<p>{{store.city}}, {{store.state}}</p>
 							</mat-card-content>
 						</mat-card>
 					}
-					<add-card-component/>
+					<add-card-component (click)="openDialog()"/>
 				</div>
 			</mat-tab>
 			<mat-tab label="Finance">Finance</mat-tab>

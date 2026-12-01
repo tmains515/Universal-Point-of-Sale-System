@@ -13,4 +13,8 @@ export class DashboardService {
 	getStores(): Observable<Store[]> {
 		return this.http.get<Store[]>(`${this.baseUrl}/stores`, {withCredentials: true});
 	}
+
+	addStore(store: Omit<Store, 'id'>): Observable<void>{
+		return this.http.post<void>(`${this.baseUrl}/stores`, store, {withCredentials: true});
+	}
 }
