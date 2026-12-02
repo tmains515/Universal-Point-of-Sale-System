@@ -4,11 +4,10 @@ import {AddCardComponent} from '../util/components/add-card/add-card-component';
 import {DashboardService} from '../services/dashboard.service';
 import {MatCard, MatCardContent, MatCardTitle} from '@angular/material/card';
 import {MatDialog} from '@angular/material/dialog';
-import {FormBuilder} from '@angular/forms';
 import {DialogComponent} from '../util/components/dialogs/form-dialog.component';
 import {Store} from '../models/store.models';
-import {Router, RouterLink} from '@angular/router';
-
+import {MatIcon} from '@angular/material/icon';
+import {MatIconButton} from '@angular/material/button';
 @Component({
     selector: 'app-dashboard',
     standalone: true,
@@ -21,20 +20,21 @@ import {Router, RouterLink} from '@angular/router';
 		MatCardContent,
 		MatCard,
 		MatCardTitle,
-		RouterLink,
+		MatIcon,
+		MatIconButton,
 	],
 })
 
 export class DashboardComponent {
 	private readonly service = inject(DashboardService);
 	private readonly dialog = inject(MatDialog);
-	private fb = inject(FormBuilder);
-
+	activeStore= signal<Store | null>(null);
 	stores = signal<Store[]>([]);
 
 	openDialog(): void {
 		this.dialog.open(DialogComponent, {
 			width: '400px',
+			panelClass: 'app-dialog',
 			data: { title: 'New Store' }
 		})
 			.afterClosed().subscribe(result => {
@@ -42,6 +42,13 @@ export class DashboardComponent {
 					this.service.getStores().subscribe((stores) => {this.stores.set(stores)});
 				}
 		})
+	}
+
+	openStore(store: Store): void {
+		this.activeStore.set(store);
+	}
+	closeStore(): void {
+		this.activeStore.set(null);
 	}
 
 

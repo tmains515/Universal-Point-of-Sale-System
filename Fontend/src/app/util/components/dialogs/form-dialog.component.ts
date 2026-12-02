@@ -6,8 +6,9 @@ import {
 	MatDialogRef,
 	MatDialogTitle
 } from '@angular/material/dialog';
-import {MatFormField, MatInput, MatLabel} from '@angular/material/input';
+import {MatError, MatFormField, MatInput, MatLabel, MatPrefix} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
+import {MatIcon} from '@angular/material/icon';
 import {FormBuilder, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {DashboardService} from '../../../services/dashboard.service';
 import {MatSnackBar} from '@angular/material/snack-bar';
@@ -24,10 +25,13 @@ import {MatSnackBar} from '@angular/material/snack-bar';
 		MatInput,
 		MatButton,
 		MatDialogClose,
+		MatError,
+		MatPrefix,
+		MatIcon,
 		FormsModule,
 		ReactiveFormsModule
 	],
-	//styleUrls: ['./form-dialog.component.css']
+	styleUrls: ['./form-dialog.component.css']
 })
 
 export class DialogComponent {
@@ -45,10 +49,10 @@ export class DialogComponent {
 	save(): void {
 		this.service.addStore(this.new_store_form.getRawValue()).subscribe({
 			next: store => {
-				this.toast.open('Successfully added store', 'Dismiss', { duration: 3000, horizontalPosition: 'end', verticalPosition: 'top'})
+				this.toast.open('Successfully added store', 'Dismiss', { duration: 3000, horizontalPosition: 'end', verticalPosition: 'top', panelClass: ['success-toast']})
 				this.dialogRef.close(store)
 			},
-			error: err => this.toast.open('Failed to add store', err.message, { duration: 3000}),
+			error: err => this.toast.open('Failed to add store', err.message, { duration: 3000, panelClass: ['error-toast'] }),
 		});
 	}
 

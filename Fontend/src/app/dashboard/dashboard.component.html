@@ -1,23 +1,55 @@
+@if (activeStore(); as store) {
+	<div class="dashboard">
+		<div class="selection_container">
+			<div class="selection_content_button">
+				<button
+					mat-icon-button
+					type="button"
+					class="select_back"
+					aria-label="Add a new store"
+				>
+					<mat-icon class="select_back" (click)="closeStore()">arrow_back_ios</mat-icon>
+				</button>
+			</div>
+			<div class="selection_content">
+				<h1 class="selected_store">Selected Store: {{ store.storeName }}</h1>
+			</div>
+		</div>
 
-<div class="dashboard">
-	<div class="dashboard__panel">
-		<mat-tab-group>
-			<mat-tab label="Stores">
-				<div class="content">
-					@for (store of stores(); track store.id){
-						<mat-card class="store_card" appearance="outlined" (click)="this.openDialog()"  [routerLink]="['/dashboard', store]" >
-							<mat-card-content >
-								<mat-card-title class="store_card_header"> {{ store.storeName }} </mat-card-title>
-								<p>{{store.city}}, {{store.state}}</p>
-							</mat-card-content>
-						</mat-card>
-					}
-					<add-card-component (click)="openDialog()"/>
-				</div>
-			</mat-tab>
-			<mat-tab label="Finance">Finance</mat-tab>
-			<mat-tab label="POS Configurations">Configs</mat-tab>
-			<mat-tab label="Inventory">Inventory</mat-tab>
-		</mat-tab-group>
+		<div class="dashboard__panel">
+			<mat-tab-group>
+				<mat-tab label="Stores">
+					<div class="content">test</div>
+				</mat-tab>
+				<mat-tab label="Finance">Finance</mat-tab>
+				<mat-tab label="Inventory">Inventory</mat-tab>
+			</mat-tab-group>
+		</div>
 	</div>
-</div>
+}
+@else{
+	<div class="dashboard">
+		<div class="dashboard__panel">
+			<mat-tab-group>
+				<mat-tab label="Stores">
+					<div class="content">
+						@for (store of stores(); track store.id){
+							<mat-card class="store_card" appearance="outlined" (click)="openStore(store)" >
+								<mat-card-content >
+									<mat-card-title class="store_card_header"> {{ store.storeName }} </mat-card-title>
+									<p>{{store.city}}, {{store.state}}</p>
+								</mat-card-content>
+							</mat-card>
+						}
+						<add-card-component (click)="openDialog()"/>
+					</div>
+				</mat-tab>
+				<mat-tab label="Finance">Finance</mat-tab>
+				<mat-tab label="POS Configurations">Configs</mat-tab>
+				<mat-tab label="Inventory">Inventory</mat-tab>
+			</mat-tab-group>
+		</div>
+	</div>
+}
+
+

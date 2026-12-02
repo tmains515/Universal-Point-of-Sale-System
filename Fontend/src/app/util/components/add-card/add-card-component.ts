@@ -1,9 +1,8 @@
-import {Component, input} from '@angular/core';
+import {Component} from '@angular/core';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {MatIconButton} from '@angular/material/button';
 import {MatIcon} from '@angular/material/icon';
-import {Card} from 'primeng/card';
-import {RouterLink} from '@angular/router';
+
 
 @Component({
 	selector: 'add-card-component',

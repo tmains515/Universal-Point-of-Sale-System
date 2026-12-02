@@ -1,5 +1,4 @@
-/* The host is a flex item of the app shell's centering wrapper; stretch it so
-   percentage heights below have something definite to resolve against. */
+
 :host {
 	display: flex;
 	flex: 1 1 auto;
@@ -8,20 +7,23 @@
 	min-height: 0;
 }
 
+
 .dashboard {
 	display: flex;
-	justify-content: center;
+	flex-direction: column;
+	align-items: stretch;
+	box-sizing: border-box;
 	width: 100%;
 	height: 100%;
+	padding: 0 2rem;
 }
+
 
 .content{
 	display: flex;
 	flex-wrap: wrap;
 	gap: 1rem;
 	align-content: flex-start;
-	/* padding rather than margins: with border-box the panel no longer
-	   overflows, so the scrollbar only appears once cards actually fill it */
 	padding: 1.5rem;
 	width: 100%;
 	height: 100%;
@@ -32,15 +34,13 @@
 
 .dashboard__panel {
 	display: flex;
-	width: 100%;
-	height: 100%;
-	margin: 0 1rem;
+	flex: 1 1 auto;
+	min-height: 0;
 	padding: 10px;
 	border-radius: 0.7%;
 	background-color: var(--color-primary);
 }
 
-/* Re-skin Material's tab tokens with the app palette (see styles.css @theme) */
 mat-tab-group {
 	--mat-tab-active-label-text-color: var(--color-accent);
 	--mat-tab-inactive-label-text-color: var(--color-secondary);
@@ -56,9 +56,6 @@ mat-tab-group {
 	color: var(--color-secondary);
 }
 
-/* Material's body wrapper has no flex-grow, so it collapses to ~24px and the
-   absolutely positioned tab body has nothing to fill. ::ng-deep is needed
-   because the wrapper belongs to MatTabGroup's template, not this one. */
 :host ::ng-deep .mat-mdc-tab-body-wrapper {
 	flex: 1;
 }
@@ -95,3 +92,46 @@ mat-tab-group {
 .store_card:hover {
 	transform: scale(1.05);
 }
+
+.selected_store {
+	margin: 0.5rem;
+	font-size: large;
+	color: var(--color-secondary);
+	background-color: var(--color-primary);
+}
+
+.selection_container {
+	display: flex;
+	align-items: center;
+	flex: none;
+	width: 20%;
+	gap: 0.25rem;
+	margin: 0.25rem 0;
+}
+
+.selection_content{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0.15rem;
+	background-color: var(--color-primary);
+	border-radius: 0 1rem 1rem 0;
+}
+
+.selection_content_button{
+	display: flex;
+	align-self: center;
+	gap: 10px;
+	padding: 0.25rem;
+	background-color: var(--color-primary);
+	border-radius: 1rem 0 0 1rem;
+}
+
+.select_back{
+	display: flex;
+	align-items: center;
+	background-color: var(--color-primary);
+	color: var(--color-secondary);
+
+}
+

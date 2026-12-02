@@ -8,3 +8,48 @@
     --color-secondary: #ace7ec;
     --color-accent: #e64c53;
 }
+
+/* Overlays (dialogs, snack bars) are rendered into the CDK overlay container at
+   the end of <body>, outside every component's view, so their container tokens
+   have to be set from here. Scoped by panelClass rather than applied to all
+   .mat-mdc-dialog-container, so a future dialog can opt out. */
+.app-dialog {
+    --mat-dialog-container-color: var(--color-primary);
+    --mat-dialog-container-shape: 0.75rem;
+    --mat-dialog-subhead-color: var(--color-secondary);
+    --mat-dialog-subhead-size: 1.375rem;
+    --mat-dialog-subhead-weight: 500;
+    --mat-dialog-supporting-text-color: #c3cbd9;
+}
+
+/* The same 2px translucent-cyan edge the store and add cards carry. */
+.app-dialog .mat-mdc-dialog-surface {
+    border: 2px solid color-mix(in srgb, var(--color-secondary) 30%, transparent);
+    box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6);
+}
+
+.success-toast,
+.error-toast {
+    --mat-snack-bar-container-shape: 0.5rem;
+    --mat-snack-bar-supporting-text-color: #ffffff;
+    --mat-snack-bar-supporting-text-weight: 500;
+}
+
+.success-toast {
+    --mat-snack-bar-container-color: color-mix(in srgb, var(--color-secondary) 14%, var(--color-primary));
+    --mat-snack-bar-button-color: var(--color-secondary);
+}
+
+.error-toast {
+    --mat-snack-bar-container-color: color-mix(in srgb, var(--color-accent) 22%, var(--color-primary));
+    --mat-snack-bar-button-color: #ff8a8f;
+}
+
+.success-toast .mdc-snackbar__surface,
+.error-toast .mdc-snackbar__surface {
+    border: 1px solid color-mix(in srgb, var(--color-secondary) 30%, transparent);
+}
+
+.error-toast .mdc-snackbar__surface {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
