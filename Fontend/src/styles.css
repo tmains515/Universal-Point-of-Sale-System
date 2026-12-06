@@ -28,6 +28,35 @@
     box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6);
 }
 
+/* Menu panels are overlays too, so they're styled from here. Applied via the
+   `class` input on <mat-menu>, which MatMenu forwards to the panel element —
+   a class on <mat-menu> itself would go nowhere, since that element renders
+   no DOM of its own. Surface matches the store cards rather than the dialog:
+   a menu reads as lifted off the panel it sits on. */
+.app-menu.mat-mdc-menu-panel {
+    --mat-menu-container-color: color-mix(in srgb, var(--color-secondary) 6%, var(--color-primary));
+    --mat-menu-container-shape: 0.75rem;
+    --mat-menu-divider-color: color-mix(in srgb, var(--color-secondary) 20%, transparent);
+    --mat-menu-item-label-text-color: var(--color-secondary);
+    --mat-menu-item-label-text-size: 0.9375rem;
+    --mat-menu-item-label-text-weight: 500;
+    --mat-menu-item-icon-color: var(--color-secondary);
+    --mat-menu-item-hover-state-layer-color: color-mix(in srgb, var(--color-secondary) 12%, transparent);
+    --mat-menu-item-focus-state-layer-color: color-mix(in srgb, var(--color-secondary) 16%, transparent);
+
+    border: 2px solid color-mix(in srgb, var(--color-secondary) 30%, transparent);
+    box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6);
+}
+
+/* Destructive actions take the accent red. The tokens are redefined on the item
+   itself because Material reads them there, not on the panel. */
+.app-menu .app-menu__danger {
+    --mat-menu-item-label-text-color: var(--color-accent);
+    --mat-menu-item-icon-color: var(--color-accent);
+    --mat-menu-item-hover-state-layer-color: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    --mat-menu-item-focus-state-layer-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
 .success-toast,
 .error-toast {
     --mat-snack-bar-container-shape: 0.5rem;

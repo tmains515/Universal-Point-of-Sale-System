@@ -37,5 +37,11 @@ public class DashboardController(
         var store = new Store{User = user, StoreName = dto.StoreName, City = dto.City, State = dto.State};
         return Ok(await dashboardService.AddNewStore(store));
     }
-    
+
+
+    [HttpDelete("delete/{storeId:int}")]
+    public async Task<IActionResult> DeleteStore([FromRoute] int storeId)
+    {
+        return Ok(await dashboardService.DeleteStore(storeId));
+    }
 } 

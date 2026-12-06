@@ -17,4 +17,11 @@ public class DashboardRepository(AppDbContext db)
         return store;
     }
     
+    public async Task<long> DeleteStore(long storeId)
+    {
+        db.Stores.Remove(db.Stores.Select(store => store).First(s => s.Id == storeId));
+        await db.SaveChangesAsync();
+        return storeId;
+    }
+    
 }

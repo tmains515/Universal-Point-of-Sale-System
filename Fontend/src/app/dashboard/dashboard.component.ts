@@ -8,6 +8,9 @@ import {DialogComponent} from '../util/components/dialogs/form-dialog.component'
 import {Store} from '../models/store.models';
 import {MatIcon} from '@angular/material/icon';
 import {MatIconButton} from '@angular/material/button';
+import {MatMenu, MatMenuContent, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
+import {DialogService} from '../services/dialog.service';
+import {MatSnackBar} from '@angular/material/snack-bar';
 @Component({
     selector: 'app-dashboard',
     standalone: true,
@@ -22,12 +25,18 @@ import {MatIconButton} from '@angular/material/button';
 		MatCardTitle,
 		MatIcon,
 		MatIconButton,
+		MatMenu,
+		MatMenuItem,
+		MatMenuContent,
+		MatMenuTrigger,
 	],
 })
 
 export class DashboardComponent {
 	private readonly service = inject(DashboardService);
 	private readonly dialog = inject(MatDialog);
+	private readonly dialogService = inject(DialogService);
+	private readonly toast = inject(MatSnackBar);
 	activeStore= signal<Store | null>(null);
 	stores = signal<Store[]>([]);
 
@@ -37,11 +46,12 @@ export class DashboardComponent {
 			panelClass: 'app-dialog',
 			data: { title: 'New Store' }
 		})
-			.afterClosed().subscribe(result => {
-				if (result) {
-					this.service.getStores().subscribe((stores) => {this.stores.set(stores)});
-				}
+		.afterClosed().subscribe(res => {
+			if(res){
+				this.service.getStores().subscribe(r => this.stores.set(r));
+			}
 		})
+
 	}
 
 	openStore(store: Store): void {
@@ -51,6 +61,26 @@ export class DashboardComponent {
 		this.activeStore.set(null);
 	}
 
+	deleteStore(store: Store): void {
+		this.dialogService.confirm({
+			title: 'Confirm Delete',
+			message: `Delete ${store.storeName}? This cannot be undone.`,
+			confirmText: 'Delete'
+		}).subscribe(confirmed => {
+			if (!confirmed) return;
+
+			this.service.deleteStore(store.id).subscribe({
+				next: () => {
+					this.stores.update(list => list.filter(s => s.id !== store.id));
+					this.closeStore();
+					this.toast.open(`Deleted ${store.storeName}`, 'Dismiss', { duration: 3000 });
+				},
+				error: error => {
+					this.toast.open(`Could not delete ${store.storeName}: ${error.message}`, 'Dismiss');
+				}
+			});
+		});
+	}
 
 
 	ngOnInit() {

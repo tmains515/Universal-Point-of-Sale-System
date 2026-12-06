@@ -1,26 +1,48 @@
 @if (activeStore(); as store) {
 	<div class="dashboard">
-		<div class="selection_container">
-			<div class="selection_content_button">
-				<button
-					mat-icon-button
-					type="button"
-					class="select_back"
-					aria-label="Add a new store"
-				>
-					<mat-icon class="select_back" (click)="closeStore()">arrow_back_ios</mat-icon>
-				</button>
+		<div class="selection_edit_container">
+			<div class="selection_container">
+				<div class="selection_content_button">
+					<button
+						mat-icon-button
+						type="button"
+						class="select_back"
+						aria-label="Add a new store"
+					>
+						<mat-icon class="select_back" (click)="closeStore()">arrow_back_ios</mat-icon>
+					</button>
+				</div>
+				<div class="selection_content">
+					<h1 class="selected_store">Selected Store: {{ store.storeName }}, {{ store.id}}</h1>
+				</div>
 			</div>
-			<div class="selection_content">
-				<h1 class="selected_store">Selected Store: {{ store.storeName }}</h1>
-			</div>
+
+			<button
+				mat-icon-button
+				type="button"
+				[matMenuTriggerFor]="storeMenu"
+				[matMenuTriggerData]="{ store: store }"
+				aria-label="Store actions"
+			>
+				<mat-icon>edit</mat-icon>
+			</button>
+
+			<mat-menu #storeMenu="matMenu" class="app-menu">
+				<ng-template matMenuContent let-store="store">
+					<button mat-menu-item>
+						<mat-icon>edit</mat-icon><span>Edit</span>
+					</button>
+					<button mat-menu-item class="app-menu__danger" (click)="deleteStore(store)">
+						<mat-icon>delete</mat-icon><span>Delete</span>
+					</button>
+				</ng-template>
+			</mat-menu>
+
 		</div>
 
 		<div class="dashboard__panel">
 			<mat-tab-group>
-				<mat-tab label="Stores">
-					<div class="content">test</div>
-				</mat-tab>
+				<mat-tab label="Staff & Schedule">Staff</mat-tab>
 				<mat-tab label="Finance">Finance</mat-tab>
 				<mat-tab label="Inventory">Inventory</mat-tab>
 			</mat-tab-group>

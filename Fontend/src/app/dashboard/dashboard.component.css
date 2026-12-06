@@ -37,7 +37,7 @@
 	flex: 1 1 auto;
 	min-height: 0;
 	padding: 10px;
-	border-radius: 0.7%;
+	border-radius: 1rem;
 	background-color: var(--color-primary);
 }
 
@@ -135,3 +135,17 @@ mat-tab-group {
 
 }
 
+/* Material sets `color` straight onto .mat-mdc-icon-button from its own token, and
+   a declaration on the element always beats an inherited value — so plain
+   `color` here never reaches the buttons. Set the tokens instead: those inherit,
+   so every icon button in this header picks them up without needing a class. */
+.selection_edit_container{
+	--mat-icon-button-icon-color: var(--color-secondary);
+	--mat-icon-button-state-layer-color: var(--color-secondary);
+	--mat-icon-button-ripple-color: color-mix(in srgb, var(--color-secondary) 12%, transparent);
+
+	display: flex;
+	align-items: center;
+	color: var(--color-secondary);
+	justify-content: space-between;
+}

@@ -17,4 +17,9 @@ export class DashboardService {
 	addStore(store: Omit<Store, 'id'>): Observable<void>{
 		return this.http.post<void>(`${this.baseUrl}/stores`, store, {withCredentials: true});
 	}
+
+	deleteStore(storeId: number) :Observable<void> {
+		return this.http.delete<void>(`${this.baseUrl}/stores/delete/${storeId}`, {withCredentials: true});
+	}
+
 }
