@@ -1,0 +1,19 @@
+<div>
+	<div class="employee_sidebar"></div>
+	<div class="selected_day_details"></div>
+	<div class="layout">
+		<full-calendar class="calendar" [options]="options" />
+
+		@if (selectedDate(); as date) {
+			<aside>
+				<button (click)="selectedDate.set(null)">Close</button>
+				<h2>{{ date }}</h2>
+				@for (item of schedule[date] ?? []; track item) {
+					<p>{{ item }}</p>
+				} @empty {
+					<p>Nothing scheduled.</p>
+				}
+			</aside>
+		}
+	</div>
+</div>

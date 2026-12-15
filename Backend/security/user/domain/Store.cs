@@ -1,5 +1,4 @@
-
-using System.Runtime.CompilerServices;
+using RestaurantDashboard.Employees.Domain;
 
 namespace RestaurantDashboard.security.user.domain;
 public class Store()

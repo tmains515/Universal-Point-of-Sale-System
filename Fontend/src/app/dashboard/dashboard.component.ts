@@ -11,6 +11,8 @@ import {MatIconButton} from '@angular/material/button';
 import {MatMenu, MatMenuContent, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
 import {DialogService} from '../services/dialog.service';
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {StaffComponent} from '../staff-schedule/staff/components/staff.component';
+import {ScheduleComponent} from '../staff-schedule/schedule/components/schedule.component';
 @Component({
     selector: 'app-dashboard',
     standalone: true,
@@ -29,6 +31,8 @@ import {MatSnackBar} from '@angular/material/snack-bar';
 		MatMenuItem,
 		MatMenuContent,
 		MatMenuTrigger,
+		StaffComponent,
+		ScheduleComponent,
 	],
 })
 
@@ -71,7 +75,7 @@ export class DashboardComponent {
 
 			this.service.deleteStore(store.id).subscribe({
 				next: () => {
-					this.stores.update(list => list.filter(s => s.id !== store.id));
+					this.service.getStores().subscribe(r => this.stores.set(r));
 					this.closeStore();
 					this.toast.open(`Deleted ${store.storeName}`, 'Dismiss', { duration: 3000 });
 				},

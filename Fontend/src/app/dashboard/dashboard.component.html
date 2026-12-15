@@ -42,7 +42,17 @@
 
 		<div class="dashboard__panel">
 			<mat-tab-group>
-				<mat-tab label="Staff & Schedule">Staff</mat-tab>
+				<mat-tab label="Staff & Schedule">
+					<div class="staff_container">
+						<div class="staff_list">
+							<app-staff [storeId]="store.id"></app-staff>
+						</div>
+						<div class="calendar_container">
+							<div class="day_info">test1</div>
+							<app-schedule></app-schedule>
+						</div>
+					</div>
+				</mat-tab>
 				<mat-tab label="Finance">Finance</mat-tab>
 				<mat-tab label="Inventory">Inventory</mat-tab>
 			</mat-tab-group>

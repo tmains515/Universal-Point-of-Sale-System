@@ -7,6 +7,7 @@
     --color-primary: #151b2c;
     --color-secondary: #ace7ec;
     --color-accent: #e64c53;
+	--color-primary-light: #2c3241;
 }
 
 /* Overlays (dialogs, snack bars) are rendered into the CDK overlay container at

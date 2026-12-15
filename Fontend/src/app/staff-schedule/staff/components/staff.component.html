@@ -1,0 +1,15 @@
+<h1 class="employee_sidebar_title">Active Employees</h1>
+<div class="employee_sidebar">
+	<div>
+		<mat-accordion>
+			@for (employee of employees(); track employee.id){
+				<mat-expansion-panel>
+					<mat-expansion-panel-header>
+						<mat-panel-title> {{employee.lastName}}, {{employee.firstName}} </mat-panel-title>
+					</mat-expansion-panel-header>
+				</mat-expansion-panel>
+			}
+		</mat-accordion>
+
+	</div>
+</div>
