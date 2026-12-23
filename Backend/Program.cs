@@ -10,6 +10,9 @@ using RestaurantDashboard.dashboard.service;
 using RestaurantDashboard.Employees.Controller;
 using RestaurantDashboard.Employees.Repository;
 using RestaurantDashboard.Employees.Service;
+using RestaurantDashboard.Shifts.Controller;
+using RestaurantDashboard.Shifts.Repository;
+using RestaurantDashboard.Shifts.Service;
 
 var builder = WebApplication.CreateBuilder(args);
 var csb = new NpgsqlConnectionStringBuilder(
@@ -40,6 +43,9 @@ builder.Services.AddScoped<DashboardRepository>();
 builder.Services.AddScoped<EmployeeController>();
 builder.Services.AddScoped<EmployeeService>();
 builder.Services.AddScoped<EmployeeRepository>();
+builder.Services.AddScoped<ShiftController>();
+builder.Services.AddScoped<ShiftService>();
+builder.Services.AddScoped<ShiftRepository>();
 
 var app = builder.Build();
 

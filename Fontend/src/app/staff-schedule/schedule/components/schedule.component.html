@@ -1,19 +1,62 @@
-<div>
-	<div class="employee_sidebar"></div>
-	<div class="selected_day_details"></div>
-	<div class="layout">
-		<full-calendar class="calendar" [options]="options" />
+<div class="schedule">
+	<div class="schedule__toolbar">
+		<mat-form-field appearance="outline" subscriptSizing="dynamic">
+			<mat-label>Select date</mat-label>
+			<input
+				matInput
+				readonly
+				[matDatepicker]="picker"
+				[value]="store.selectedAsDate()"
+				(dateChange)="onPickedDate($event.value)"
+				(click)="picker.open()"
+			>
+			<mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+			<mat-datepicker #picker startView="multi-year"></mat-datepicker>
+		</mat-form-field>
 
-		@if (selectedDate(); as date) {
-			<aside>
-				<button (click)="selectedDate.set(null)">Close</button>
-				<h2>{{ date }}</h2>
-				@for (item of schedule[date] ?? []; track item) {
-					<p>{{ item }}</p>
-				} @empty {
-					<p>Nothing scheduled.</p>
-				}
-			</aside>
+		@if (store.selectedDate()) {
+			<p class="schedule__summary">
+				{{ store.assignedCount() }} scheduled · {{ store.totalHours() }}h
+			</p>
 		}
+	</div>
+
+	<div class="layout">
+		<aside class="details">
+			@if (store.selectedDate()) {
+				<header class="details__head">
+					<h2 class="details__title">{{ store.selectedLabel() }}</h2>
+					<button
+						mat-icon-button
+						type="button"
+						aria-label="Close day details"
+						(click)="closePanel()"
+					>
+						<mat-icon>close</mat-icon>
+					</button>
+				</header>
+
+				@for (row of store.assignedStaff(); track row.shift.id) {
+					<div class="details__row">
+						<span class="details__name">{{ row.employee.lastName }}, {{ row.employee.firstName }}</span>
+						<span class="details__hours">{{ row.shift.hours }}h</span>
+					</div>
+				} @empty {
+					<p class="details__hint">
+						Nobody scheduled yet. Assign hours from the staff list.
+					</p>
+				}
+			} @else {
+				<p class="details__hint">
+					Pick a day on the calendar to see who's scheduled.
+				</p>
+			}
+		</aside>
+
+		<full-calendar
+			class="calendar"
+			[options]="options"
+			[events]="calendarEvents()"
+		/>
 	</div>
 </div>

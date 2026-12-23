@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using RestaurantDashboard.Employees.Domain;
 using RestaurantDashboard.security.user;
 using RestaurantDashboard.security.user.domain;
+using RestaurantDashboard.Shifts.Domain;
 
 namespace RestaurantDashboard.security.dbConfigs;
 
@@ -12,11 +13,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
 {
     public DbSet<Store> Stores { get; set; }
     public DbSet<Employee> Employees { get; set; }
+    public DbSet<Shift> Shifts { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
         builder.HasDefaultSchema("rest_pos");
-        
+
+        // One shift row per employee per day; assigning again updates the existing row.
+        builder.Entity<Shift>()
+            .HasIndex(s => new { s.EmployeeId, s.ShiftDate })
+            .IsUnique();
+
         builder.Entity<AppUser>().ToTable("asp_net_users");
         builder.Entity<IdentityRole>().ToTable("asp_net_roles");
         builder.Entity<IdentityUserClaim<string>>().ToTable("asp_net_user_claims");

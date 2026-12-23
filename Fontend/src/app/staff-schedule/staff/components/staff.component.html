@@ -1,15 +1,70 @@
 <h1 class="employee_sidebar_title">Active Employees</h1>
-<div class="employee_sidebar">
-	<div>
-		<mat-accordion>
-			@for (employee of employees(); track employee.id){
-				<mat-expansion-panel>
-					<mat-expansion-panel-header>
-						<mat-panel-title> {{employee.lastName}}, {{employee.firstName}} </mat-panel-title>
-					</mat-expansion-panel-header>
-				</mat-expansion-panel>
-			}
-		</mat-accordion>
 
-	</div>
+<div class="employee_sidebar">
+	@if (store.selectedDate()) {
+		<p class="employee_sidebar__day">
+			Scheduling <strong>{{ store.selectedLabel() }}</strong>
+		</p>
+	} @else {
+		<p class="employee_sidebar__day employee_sidebar__day--muted">
+			Pick a day on the calendar to assign hours.
+		</p>
+	}
+
+	<mat-accordion class="employee_list" multi>
+		@for (employee of store.employees(); track employee.id) {
+			<mat-expansion-panel>
+				<mat-expansion-panel-header>
+					<mat-panel-title>
+						{{ employee.lastName }}, {{ employee.firstName }}
+					</mat-panel-title>
+					<mat-panel-description>
+						@if (store.hoursByEmployee().get(employee.id); as hours) {
+							<span class="hours_badge">{{ hours }}h</span>
+						}
+					</mat-panel-description>
+				</mat-expansion-panel-header>
+
+				<div class="assign">
+					<mat-form-field appearance="outline" subscriptSizing="dynamic">
+						<mat-label>Hours</mat-label>
+						<input
+							#hoursInput
+							matInput
+							type="number"
+							min="0.5"
+							max="24"
+							step="0.5"
+							[disabled]="!store.selectedDate()"
+							[value]="store.hoursByEmployee().get(employee.id) ?? ''"
+						>
+					</mat-form-field>
+
+					<button
+						mat-flat-button
+						type="button"
+						[disabled]="!store.selectedDate() || store.savingFor() === employee.id"
+						(click)="assign(employee.id, hoursInput.value)"
+					>
+						{{ store.hoursByEmployee().has(employee.id) ? 'Update' : 'Assign' }}
+					</button>
+
+					@if (store.hoursByEmployee().has(employee.id)) {
+						<button
+							mat-stroked-button
+							type="button"
+							[disabled]="store.savingFor() === employee.id"
+							(click)="store.unassign(employee.id)"
+						>
+							Clear
+						</button>
+					}
+				</div>
+
+				<p class="assign__wage">Wage {{ employee.wage }} / h</p>
+			</mat-expansion-panel>
+		} @empty {
+			<p class="employee_list__empty">No employees for this store.</p>
+		}
+	</mat-accordion>
 </div>
