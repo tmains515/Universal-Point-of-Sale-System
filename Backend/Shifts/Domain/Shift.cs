@@ -7,9 +7,10 @@ public class Shift
     public long Id { get; set; }
     public long EmployeeId { get; set; }
     public Employee Employee { get; set; } = null!;
+    
+    public DateTime ShiftStart { get; set; }
+    
+    public DateTime ShiftEnd { get; set; }
 
-    /// <summary>The calendar day worked. Stored as a date with no time component.</summary>
-    public DateOnly ShiftDate { get; set; }
-
-    public double Hours { get; set; }
+    public TimeSpan Hours => ShiftEnd - ShiftStart;
 }

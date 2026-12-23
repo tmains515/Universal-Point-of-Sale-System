@@ -27,10 +27,10 @@ export class ShiftService {
 	}
 
 	/** Assigns hours for a day, replacing any hours already assigned to that employee. */
-	assign(storeId: number, employeeId: number, date: IsoDate, hours: number): Observable<Shift> {
+	assign(storeId: number, employeeId: number, startDate: Date, endDate: Date): Observable<Shift> {
 		return this.http.post<Shift>(
 			`${this.baseUrl}/shifts`,
-			{employeeId, date, hours},
+			{employeeId, startDate, endDate},
 			{params: {storeId}, withCredentials: true},
 		);
 	}

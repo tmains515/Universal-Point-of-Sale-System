@@ -9,20 +9,19 @@ public class ShiftRepository(AppDbContext db)
 {
     public Task<List<Shift>> GetByStoreAndDate(long storeId, DateOnly date) =>
         db.Shifts
-            .Where(s => s.Employee.Store.Id == storeId && s.ShiftDate == date)
+            .Where(s => s.Employee.Store.Id == storeId && DateOnly.FromDateTime(s.ShiftStart) ==  date)
             .ToListAsync();
 
-    /// <summary>Per-day staffing totals over a half-open range [from, toExclusive).</summary>
     public Task<List<DayTotalDto>> GetDayTotals(long storeId, DateOnly from, DateOnly toExclusive) =>
         db.Shifts
             .Where(s => s.Employee.Store.Id == storeId
-                        && s.ShiftDate >= from
-                        && s.ShiftDate < toExclusive)
-            .GroupBy(s => s.ShiftDate)
+                        && DateOnly.FromDateTime(s.ShiftStart) >= from
+                        && DateOnly.FromDateTime(s.ShiftEnd) < toExclusive)
+            .GroupBy(s => s.ShiftStart)
             .Select(g => new DayTotalDto
             {
-                Date = g.Key,
-                TotalHours = g.Sum(s => s.Hours),
+                Date = DateOnly.FromDateTime(g.Key),
+                TotalHours = g.Sum(s => s.Hours.TotalHours),
                 StaffCount = g.Count()
             })
             .ToListAsync();
@@ -31,23 +30,18 @@ public class ShiftRepository(AppDbContext db)
         db.Employees.AnyAsync(e => e.Id == employeeId && e.Store.Id == storeId);
 
     public Task<Shift?> Find(long employeeId, DateOnly date) =>
-        db.Shifts.FirstOrDefaultAsync(s => s.EmployeeId == employeeId && s.ShiftDate == date);
+        db.Shifts.FirstOrDefaultAsync(s => s.EmployeeId == employeeId && DateOnly.FromDateTime(s.ShiftStart) ==  date);
 
-    /// <summary>One shift per employee per day: an existing row is updated rather than duplicated.</summary>
-    public async Task<Shift> Upsert(long employeeId, DateOnly date, double hours)
+    public async Task<Shift> AssignShift(long employeeId, DateTime start, DateTime end)
     {
-        var shift = await Find(employeeId, date);
-
+        var shift = await Find(employeeId, DateOnly.FromDateTime(start));
+    
         if (shift is null)
         {
-            shift = new Shift { EmployeeId = employeeId, ShiftDate = date, Hours = hours };
+            shift = new Shift { EmployeeId = employeeId, ShiftStart = start,  ShiftEnd = end };
             db.Shifts.Add(shift);
         }
-        else
-        {
-            shift.Hours = hours;
-        }
-
+    
         await db.SaveChangesAsync();
         return shift;
     }

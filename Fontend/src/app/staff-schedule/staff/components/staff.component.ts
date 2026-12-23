@@ -10,6 +10,9 @@ import {MatFormField, MatLabel} from '@angular/material/form-field';
 import {MatInput} from '@angular/material/input';
 import {MatButton} from '@angular/material/button';
 import {ScheduleStore} from '../../services/schedule-store.service';
+import {MatDatepickerInput} from '@angular/material/datepicker';
+import {MatTimepicker, MatTimepickerInput, MatTimepickerToggle} from '@angular/material/timepicker';
+import {FormBuilder, FormControl, ReactiveFormsModule} from '@angular/forms';
 
 
 @Component({
@@ -27,19 +30,25 @@ import {ScheduleStore} from '../../services/schedule-store.service';
 		MatLabel,
 		MatInput,
 		MatButton,
+		MatTimepickerInput,
+		MatTimepickerToggle,
+		MatTimepicker,
+		ReactiveFormsModule,
 	],
 })
 export class StaffComponent {
 	storeId = input.required<number>();
-
+	startTime = new FormControl<Date | null>(null);
+	endTime = new FormControl<Date | null>(null);
 	protected readonly store = inject(ScheduleStore);
 
 	constructor() {
 		effect(() => this.store.setStore(this.storeId()));
 	}
 
-	/** The hours input is a plain text field, so the raw string is parsed here. */
-	protected assign(employeeId: number, raw: string): void {
-		this.store.assign(employeeId, Number.parseFloat(raw));
+	protected assign(employeeId: number, start: Date | null, end: Date | null): void {
+		if(start && end){
+			this.store.assign(employeeId, start, end);
+		}
 	}
 }

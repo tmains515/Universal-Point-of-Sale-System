@@ -83,3 +83,21 @@
 .error-toast .mdc-snackbar__surface {
     border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
 }
+
+/* The timepicker drops its option list into the overlay container too, and unlike the
+   dialog and the menu it takes no panel class, so the one panel is styled by element
+   class from here. It hangs off the start/end time fields in the staff list, so it
+   carries the same surface and cyan selection those fields use. */
+.mat-timepicker-panel {
+    --mat-timepicker-container-background-color: color-mix(in srgb, var(--color-secondary) 6%, var(--color-primary));
+    --mat-timepicker-container-shape: 0.75rem;
+    --mat-option-label-text-color: var(--color-secondary);
+    --mat-option-label-text-size: 0.875rem;
+    --mat-option-hover-state-layer-color: color-mix(in srgb, var(--color-secondary) 12%, transparent);
+    --mat-option-focus-state-layer-color: color-mix(in srgb, var(--color-secondary) 16%, transparent);
+    --mat-option-selected-state-label-text-color: var(--color-primary);
+    --mat-option-selected-state-layer-color: var(--color-secondary);
+
+    border: 2px solid color-mix(in srgb, var(--color-secondary) 30%, transparent);
+    box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6);
+}

@@ -24,20 +24,13 @@ public class ShiftController(ShiftService shiftService) : ControllerBase
         return Ok(await shiftService.GetForMonth(storeId, year, month));
     }
 
-    /// <summary>Assigns hours to an employee for a day, replacing any hours already assigned.</summary>
     [HttpPost]
     public async Task<IActionResult> Assign([FromQuery] long storeId, [FromBody] AssignShiftDto dto)
     {
         if (!await shiftService.EmployeeInStore(dto.EmployeeId, storeId))
             return NotFound($"Employee {dto.EmployeeId} does not belong to store {storeId}.");
-
-        if (dto.Hours <= 0)
-        {
-            await shiftService.Unassign(dto.EmployeeId, dto.Date);
-            return NoContent();
-        }
-
-        return Ok(await shiftService.Assign(dto.EmployeeId, dto.Date, dto.Hours));
+        
+        return Ok(await shiftService.Assign(dto.EmployeeId, dto.StartDate, dto.EndDate));
     }
 
     [HttpDelete]

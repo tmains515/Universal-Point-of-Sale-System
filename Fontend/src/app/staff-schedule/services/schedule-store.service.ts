@@ -25,10 +25,8 @@ export class ScheduleStore {
 	readonly shifts = signal<Shift[]>([]);
 	readonly monthTotals = signal<DayTotal[]>([]);
 
-	/** The employee id currently being written, so its row can show progress. */
 	readonly savingFor = signal<number | null>(null);
 
-	/** Bumped after a write to re-run the loaders. */
 	private readonly reloadToken = signal(0);
 
 	readonly hoursByEmployee = computed(() => {
@@ -137,18 +135,13 @@ export class ScheduleStore {
 		this.visibleMonth.set({year, month});
 	}
 
-	assign(employeeId: number, hours: number): void {
+	assign(employeeId: number, start: Date, end: Date): void {
 		const storeId = this.storeId();
 		const date = this.selectedDate();
 		if (storeId === null || date === null) return;
 
-		if (!Number.isFinite(hours) || hours <= 0 || hours > 24) {
-			this.notify('Enter between 0.5 and 24 hours');
-			return;
-		}
-
 		this.savingFor.set(employeeId);
-		this.shiftService.assign(storeId, employeeId, date, hours).subscribe({
+		this.shiftService.assign(storeId, employeeId, start, end).subscribe({
 			next: () => {
 				this.savingFor.set(null);
 				this.refresh();

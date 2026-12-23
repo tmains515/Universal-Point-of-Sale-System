@@ -1,4 +1,24 @@
+/*
+The app ships Material's light azure-blue theme, so every Material control in here
+would render as a white card on the dark sidebar. Redefining the system tokens on
+:host — the same way form-dialog does — pulls the accordion, the time fields and
+their buttons onto the navy/cyan palette instead. They are plain custom properties,
+so they also reach the parts of each control that live in its own view.
+*/
 :host {
+	--mat-sys-surface: var(--color-primary);
+	--mat-sys-surface-container: color-mix(in srgb, var(--color-secondary) 8%, var(--color-primary));
+	--mat-sys-surface-container-low: var(--color-primary);
+	--mat-sys-surface-container-high: color-mix(in srgb, var(--color-secondary) 10%, var(--color-primary));
+	--mat-sys-surface-container-highest: color-mix(in srgb, var(--color-secondary) 6%, var(--color-primary));
+	--mat-sys-on-surface: #ffffff;
+	--mat-sys-on-surface-variant: #c3cbd9;
+	--mat-sys-outline: #5b6478;
+	--mat-sys-outline-variant: color-mix(in srgb, var(--color-secondary) 20%, transparent);
+	--mat-sys-primary: var(--color-secondary);
+	--mat-sys-on-primary: var(--color-primary);
+	--mat-sys-error: #ff8a8f;
+
 	display: flex;
 	flex-direction: column;
 	width: 100%;
@@ -10,6 +30,7 @@
 	font-weight: bold;
 	font-size: 1rem;
 	margin: 0.2rem 1rem 0.5rem;
+	color: var(--color-secondary);
 }
 
 .employee_sidebar {
@@ -27,6 +48,11 @@
 .employee_sidebar__day {
 	margin: 0;
 	font-size: 0.875rem;
+	color: #c3cbd9;
+}
+
+.employee_sidebar__day strong {
+	color: var(--color-secondary);
 }
 
 .employee_sidebar__day--muted {
@@ -34,7 +60,9 @@
 }
 
 .employee_list {
-	display: block;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
 	flex: 1;
 	min-height: 0;
 	overflow-y: auto;
@@ -46,24 +74,110 @@
 	opacity: 0.7;
 }
 
+/* Panels read as cards lifted off the sidebar, so they keep their radius when open. */
+.employee_list mat-expansion-panel {
+	--mat-expansion-container-background-color: color-mix(in srgb, var(--color-secondary) 7%, var(--color-primary));
+	--mat-expansion-container-text-color: #ffffff;
+	--mat-expansion-container-shape: 0.75rem;
+	--mat-expansion-header-text-color: var(--color-secondary);
+	--mat-expansion-header-description-color: #c3cbd9;
+	--mat-expansion-header-indicator-color: var(--color-secondary);
+	--mat-expansion-header-hover-state-layer-color: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+	--mat-expansion-header-focus-state-layer-color: color-mix(in srgb, var(--color-secondary) 14%, transparent);
+
+	border: 1px solid color-mix(in srgb, var(--color-secondary) 18%, transparent);
+	border-radius: 0.75rem;
+}
+
 .hours_badge {
 	font-weight: bold;
 	white-space: nowrap;
+	padding: 0.1rem 0.5rem;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	color: var(--color-primary);
+	background-color: var(--color-secondary);
 }
 
 .assign {
 	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	flex-wrap: wrap;
+	flex-direction: column;
+	gap: 0.75rem;
+	min-width: 0;
 }
 
-.assign mat-form-field {
-	width: 6.5rem;
+/*
+The sidebar is a third of the dashboard, so the two fields share the row only while
+there is room for both: below that the en dash drops out and they stack, which keeps
+the inputs wide enough to read a time in rather than letting them squeeze.
+*/
+.assign__times {
+	container-type: inline-size;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 0.5rem;
+	min-width: 0;
+}
+
+/*
+The clock toggles sit in each field's own view, so they are reached by inheritance:
+the button reads these custom properties wherever it renders.
+*/
+.assign__field {
+	--mat-icon-button-icon-color: var(--color-secondary);
+	--mat-icon-button-state-layer-color: var(--color-secondary);
+	--mat-icon-button-ripple-color: color-mix(in srgb, var(--color-secondary) 14%, transparent);
+
+	flex: 1 1 8rem;
+	min-width: 7rem;
+}
+
+.assign__to {
+	flex: 0 0 auto;
+	color: #c3cbd9;
+	opacity: 0.6;
+	user-select: none;
+}
+
+/* Hidden once the fields have wrapped onto separate lines, where it reads as a stray glyph. */
+@container (max-width: 15.5rem) {
+	.assign__to {
+		display: none;
+	}
+}
+
+.assign__actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 0.5rem;
 }
 
 .assign__wage {
-	margin: 0.5rem 0 0;
+	margin: 0 auto 0 0;
 	font-size: 0.75rem;
-	opacity: 0.7;
+	color: #c3cbd9;
+	opacity: 0.8;
+	white-space: nowrap;
+}
+
+.assign__save {
+	--mat-button-filled-container-color: var(--color-secondary);
+	--mat-button-filled-label-text-color: var(--color-primary);
+	--mat-button-filled-label-text-weight: 500;
+	--mat-button-filled-disabled-container-color: color-mix(in srgb, var(--color-secondary) 20%, var(--color-primary));
+	--mat-button-filled-disabled-label-text-color: color-mix(in srgb, #ffffff 45%, transparent);
+
+	min-width: 5.5rem;
+}
+
+.assign__clear {
+	--mat-button-outlined-label-text-color: #ff8a8f;
+	--mat-button-outlined-outline-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+	--mat-button-outlined-state-layer-color: var(--color-accent);
+	--mat-button-outlined-ripple-color: color-mix(in srgb, var(--color-accent) 16%, transparent);
+	--mat-button-outlined-disabled-label-text-color: color-mix(in srgb, #ffffff 40%, transparent);
+	--mat-button-outlined-disabled-outline-color: color-mix(in srgb, #ffffff 20%, transparent);
 }

@@ -21,7 +21,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
 
         // One shift row per employee per day; assigning again updates the existing row.
         builder.Entity<Shift>()
-            .HasIndex(s => new { s.EmployeeId, s.ShiftDate })
+            .HasIndex(s => new { s.EmployeeId, s.ShiftStart })
             .IsUnique();
 
         builder.Entity<AppUser>().ToTable("asp_net_users");

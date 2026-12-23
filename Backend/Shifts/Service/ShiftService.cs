@@ -18,8 +18,10 @@ public class ShiftService(ShiftRepository repository)
     public Task<bool> EmployeeInStore(long employeeId, long storeId) =>
         repository.EmployeeInStore(employeeId, storeId);
 
-    public async Task<ShiftResponseDto> Assign(long employeeId, DateOnly date, double hours) =>
-        Map(await repository.Upsert(employeeId, date, hours));
+    public async Task<ShiftResponseDto> Assign(long employeeId, DateTime start, DateTime end){
+        return Map(await repository.AssignShift(employeeId, start, end));
+    }
+    
 
     public Task<bool> Unassign(long employeeId, DateOnly date) =>
         repository.Delete(employeeId, date);
@@ -28,7 +30,8 @@ public class ShiftService(ShiftRepository repository)
     {
         Id = shift.Id,
         EmployeeId = shift.EmployeeId,
-        Date = shift.ShiftDate,
-        Hours = shift.Hours
+        StartDate = shift.ShiftStart,
+        EndDate =  shift.ShiftEnd,
+        Hours = shift.Hours.TotalHours
     };
 }
