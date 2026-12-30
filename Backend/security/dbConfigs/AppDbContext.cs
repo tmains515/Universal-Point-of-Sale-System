@@ -19,6 +19,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbCo
         base.OnModelCreating(builder);
         builder.HasDefaultSchema("rest_pos");
 
+        // Shift times are wall-clock at the store, not instants: they map to `timestamp`,
+        // not Npgsql's default `timestamptz`. Without this the provider wraps every read in
+        // `AT TIME ZONE 'UTC'`, which silently shifts the calendar day a shift falls on.
+        builder.Entity<Shift>().Property(s => s.ShiftStart).HasColumnType("timestamp without time zone");
+        builder.Entity<Shift>().Property(s => s.ShiftEnd).HasColumnType("timestamp without time zone");
+
         // One shift row per employee per day; assigning again updates the existing row.
         builder.Entity<Shift>()
             .HasIndex(s => new { s.EmployeeId, s.ShiftStart })

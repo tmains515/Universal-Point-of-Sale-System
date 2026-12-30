@@ -37,6 +37,7 @@
 								matInput
 								[matTimepicker]="startPicker"
 								[formControl]="startTime"
+								[value]="shiftFor(employee.id)?.startDate"
 							>
 							<mat-timepicker-toggle matIconSuffix [for]="startPicker"/>
 							<mat-timepicker #startPicker/>
@@ -54,6 +55,7 @@
 								matInput
 								[matTimepicker]="endPicker"
 								[formControl]="endTime"
+								[value]="shiftFor(employee.id)?.endDate"
 							>
 							<mat-timepicker-toggle matIconSuffix [for]="endPicker"/>
 							<mat-timepicker #endPicker/>

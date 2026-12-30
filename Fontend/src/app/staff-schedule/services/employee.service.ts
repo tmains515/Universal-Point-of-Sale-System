@@ -3,6 +3,8 @@ import {HttpClient} from '@angular/common/http';
 import {BASE_URL} from '../../core-config/tokens';
 import {Observable} from 'rxjs';
 import {Employee} from '../models/employee';
+import {SelectedShift, Shift} from '../models/schedule';
+import {formatDate} from '@angular/common';
 
 
 @Injectable({providedIn: 'root'})
@@ -16,5 +18,13 @@ export class EmployeeService {
 			params: {storeId},
 			withCredentials: true,
 		});
+	}
+
+	getEmployeeShiftsForDay(storeId: number, startDate: Date){
+		const startDateStr = formatDate(startDate, "yyyy-MM-dd'T'HH:mm:ss", 'en-US');
+		return this.http.get<Shift[]>(`${this.baseUrl}/shifts`, {
+			params: {storeId, startDateStr},
+			withCredentials: true,
+		})
 	}
 }

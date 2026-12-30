@@ -4,13 +4,10 @@ import {EmployeeService} from './employee.service';
 import {ShiftService} from './shift.service';
 import {Employee} from '../models/employee';
 import {DayTotal, fromIsoDate, IsoDate, Shift} from '../models/schedule';
+import {map, switchMap, tap} from 'rxjs';
 
 
-/**
- * State shared by the staff list and the calendar, which are siblings under the
- * dashboard and so have no component relationship to pass it through. The calendar
- * owns which day is selected; the staff list assigns hours to that day.
- */
+
 @Injectable({providedIn: 'root'})
 export class ScheduleStore {
 	private readonly employeeService = inject(EmployeeService);
@@ -43,7 +40,6 @@ export class ScheduleStore {
 
 	readonly assignedCount = computed(() => this.shifts().length);
 
-	/** The selected day as a Date, for the datepicker and for formatting. */
 	readonly selectedAsDate = computed(() => {
 		const iso = this.selectedDate();
 		return iso ? fromIsoDate(iso) : null;
@@ -74,9 +70,13 @@ export class ScheduleStore {
 			}
 
 			this.employeeService.getStoreEmployees(storeId).subscribe({
-				next: employees => this.employees.set(employees),
+				next: employees => {
+					this.employees.set(employees)
+					this.loadShifts(storeId, this.selectedAsDate())
+				},
 				error: () => this.notify('Could not load employees'),
 			});
+
 		});
 
 		effect(() => {
@@ -112,7 +112,20 @@ export class ScheduleStore {
 		});
 	}
 
-	/** Called by both components with their `storeId` input; redundant sets are ignored. */
+	loadShifts(storeId: number, date: Date | null): void {
+		if(date === null) return;
+		this.employeeService.getEmployeeShiftsForDay(storeId, date).subscribe({
+			next: shifts => {
+				const byEmployee = new Map(shifts.map(s => [s.employeeId, s]));
+				this.employees.update(employees =>
+					employees.map(e => ({...e, shift: byEmployee.get(e.id)})),
+				);
+			},
+			error: () => this.notify('Could not load shifts'),
+		});
+	}
+
+
 	setStore(storeId: number): void {
 		if (this.storeId() === storeId) return;
 
@@ -127,7 +140,6 @@ export class ScheduleStore {
 		this.selectedDate.set(date);
 	}
 
-	/** `month` is 1-based. */
 	setVisibleMonth(year: number, month: number): void {
 		const current = this.visibleMonth();
 		if (current.year === year && current.month === month) return;

@@ -41,10 +41,6 @@ export class ScheduleComponent {
 	protected readonly store = inject(ScheduleStore);
 	private readonly calendar = viewChild(FullCalendarComponent);
 
-	/**
-	 * Bound via `[events]` rather than through `options`, because the Angular wrapper
-	 * watches that input and pushes changes into the calendar; `options` is read once.
-	 */
 	protected readonly calendarEvents = computed<EventInput[]>(() => {
 		const events: EventInput[] = this.store.monthTotals().map(day => ({
 			start: day.date,
@@ -66,12 +62,7 @@ export class ScheduleComponent {
 		return events;
 	});
 
-	/**
-	 * Sizing is pinned so the grid never reflows: `height: '100%'` fills the fixed
-	 * `--calendar-height` set in CSS, `expandRows` stretches the weeks to fill it, and
-	 * `fixedWeekCount` keeps every month six rows tall so day cells don't change size
-	 * when you page between a five-week and a six-week month.
-	 */
+
 	protected readonly options: CalendarOptions = {
 		plugins: [themePlugin, dayGridPlugin, interactionPlugin],
 		initialView: 'dayGridMonth',

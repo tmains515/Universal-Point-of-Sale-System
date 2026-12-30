@@ -8,9 +8,18 @@ export type IsoDate = string;
 export type Shift = {
 	id: number;
 	employeeId: number;
-	date: IsoDate;
+	startDate: Date;
+	endDate: Date;
 	hours: number;
 };
+
+export type SelectedShift = {
+	id: number;
+	employeeId: number;
+	startTime: Date;
+	endTime: Date;
+};
+
 
 /** One day's staffing summary, used to mark up the calendar's month view. */
 export type DayTotal = {

@@ -12,7 +12,8 @@ import {MatButton} from '@angular/material/button';
 import {ScheduleStore} from '../../services/schedule-store.service';
 import {MatDatepickerInput} from '@angular/material/datepicker';
 import {MatTimepicker, MatTimepickerInput, MatTimepickerToggle} from '@angular/material/timepicker';
-import {FormBuilder, FormControl, ReactiveFormsModule} from '@angular/forms';
+import {FormBuilder, FormControl, NonNullableFormBuilder, ReactiveFormsModule} from '@angular/forms';
+import {Shift} from '../../models/schedule';
 
 
 @Component({
@@ -50,5 +51,9 @@ export class StaffComponent {
 		if(start && end){
 			this.store.assign(employeeId, start, end);
 		}
+	}
+
+	protected shiftFor(employeeId: number): Shift | undefined {
+		return this.store.shifts().find(s => s.employeeId === employeeId);
 	}
 }

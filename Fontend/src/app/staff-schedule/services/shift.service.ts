@@ -3,6 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {BASE_URL} from '../../core-config/tokens';
 import {DayTotal, IsoDate, Shift} from '../models/schedule';
+import {formatDate} from '@angular/common';
 
 
 @Injectable({providedIn: 'root'})
@@ -30,7 +31,10 @@ export class ShiftService {
 	assign(storeId: number, employeeId: number, startDate: Date, endDate: Date): Observable<Shift> {
 		return this.http.post<Shift>(
 			`${this.baseUrl}/shifts`,
-			{employeeId, startDate, endDate},
+			{	employeeId,
+				startDate: formatDate(startDate, 'yyyy-MM-ddTHH:mm:ss', 'en-US', 'PST'),
+				endDate: formatDate(endDate, 'yyyy-MM-ddTHH:mm:ss', 'en-US', 'PST')
+			},
 			{params: {storeId}, withCredentials: true},
 		);
 	}
