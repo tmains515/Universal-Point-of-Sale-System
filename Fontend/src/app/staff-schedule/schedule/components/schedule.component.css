@@ -1,5 +1,4 @@
 :host {
-	--calendar-height: 34rem;
 	--details-width: 16rem;
 
 	display: flex;
@@ -12,16 +11,25 @@
 .schedule {
 	display: flex;
 	flex-direction: column;
+	flex: 1;
 	gap: 1rem;
 	padding: 1rem;
 	min-width: 0;
+	min-height: 0;
 }
 
 .schedule__toolbar {
 	display: flex;
+	color: white;
 	align-items: center;
 	gap: 1rem;
 	flex-wrap: wrap;
+	--mat-form-field-outlined-input-text-color: white;
+	--mat-form-field-outlined-label-text-color: white;
+	--mat-form-field-outlined-focus-label-text-color: white;
+	--mat-form-field-outlined-focus-outline-color: white;
+	--mat-form-field-outlined-input-text-placeholder-color: white;
+	--mat-icon-button-icon-color: white;   /* the calendar toggle icon */
 }
 
 .schedule__summary {
@@ -30,27 +38,29 @@
 	opacity: 0.75;
 }
 
-/*
-The details column is reserved whether or not a day is selected, so opening the panel
-never takes width from the calendar. That, plus the fixed --calendar-height, is what
-keeps the grid from resizing on a day click.
-*/
+.month_input{
+	color: white;
+}
+
 .layout {
 	display: grid;
 	grid-template-columns: var(--details-width) minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	flex: 1;
 	gap: 1rem;
-	align-items: start;
 	min-width: 0;
+	min-height: 0;
 }
 
 .calendar {
 	display: block;
-	block-size: var(--calendar-height);
 	min-width: 0;
+	min-height: 0;
+	overflow: auto;
 }
 
 .details {
-	block-size: var(--calendar-height);
+	min-height: 0;
 	overflow-y: auto;
 	padding: 0.75rem;
 	border-radius: 1rem;
@@ -98,11 +108,7 @@ keeps the grid from resizing on a day click.
 	opacity: 0.7;
 }
 
-/*
-FullCalendar builds its grid imperatively, so those elements never receive this
-component's scoping attribute and plain selectors cannot reach them. ::ng-deep under
-:host targets them while staying inside this component's subtree.
-*/
+
 :host ::ng-deep .selected-day {
 	background-color: rgb(103 80 164 / 18%);
 }

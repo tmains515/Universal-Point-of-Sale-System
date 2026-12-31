@@ -48,3 +48,14 @@ export function fromIsoDate(iso: IsoDate): Date {
 	const [year, month, day] = iso.split('-').map(Number);
 	return new Date(year, month - 1, day);
 }
+
+export function combineDateAndTime(date: string, time: Date) :Date {
+	const result = new Date(`${date}T00:00:00`)
+	result.setHours(
+		time.getHours(),
+		time.getMinutes(),
+		time.getSeconds()
+	)
+	console.log('after', date)
+	return result;
+}

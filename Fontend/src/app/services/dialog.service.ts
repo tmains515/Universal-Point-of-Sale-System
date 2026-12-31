@@ -18,4 +18,7 @@ export class DialogService {
 			.afterClosed()
 			.pipe(map(result => result === true));
 	}
+
+
+
 }

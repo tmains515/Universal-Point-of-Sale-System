@@ -56,10 +56,11 @@ mat-tab-group {
 	color: var(--color-secondary);
 }
 
+
 :host ::ng-deep .mat-mdc-tab-body-wrapper {
 	flex: 1;
+	min-height: 0;
 }
-
 
 .store_card{
 	--mat-card-outlined-container-color: color-mix(in srgb, var(--color-secondary) 4%, var(--color-primary));
@@ -148,13 +149,10 @@ mat-tab-group {
 }
 
 
-
-
 .staff_container {
 	display: flex;
 	flex-direction: row;
 	justify-content: center;
-	width: 100%;
 	height: 100%;
 	margin-left: 1rem;
 	margin-right: 1rem;
@@ -179,5 +177,7 @@ mat-tab-group {
 	justify-content: center;
 	width: calc(100% * 2 / 3);
 	min-width: 0;
+	margin: 2rem;
+	border-radius: 2rem;
 	background-color: var(--color-primary-light);
 }

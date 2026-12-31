@@ -32,8 +32,8 @@ export class ShiftService {
 		return this.http.post<Shift>(
 			`${this.baseUrl}/shifts`,
 			{	employeeId,
-				startDate: formatDate(startDate, 'yyyy-MM-ddTHH:mm:ss', 'en-US', 'PST'),
-				endDate: formatDate(endDate, 'yyyy-MM-ddTHH:mm:ss', 'en-US', 'PST')
+				startDate: formatDate(startDate, 'yyyy-MM-ddTHH:mm:ss', 'en-US'),
+				endDate: formatDate(endDate, 'yyyy-MM-ddTHH:mm:ss', 'en-US')
 			},
 			{params: {storeId}, withCredentials: true},
 		);

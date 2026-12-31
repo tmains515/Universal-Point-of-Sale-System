@@ -14,6 +14,7 @@ import {MatDatepickerInput} from '@angular/material/datepicker';
 import {MatTimepicker, MatTimepickerInput, MatTimepickerToggle} from '@angular/material/timepicker';
 import {FormBuilder, FormControl, NonNullableFormBuilder, ReactiveFormsModule} from '@angular/forms';
 import {Shift} from '../../models/schedule';
+import {DialogService} from '../../../services/dialog.service';
 
 
 @Component({
@@ -42,6 +43,7 @@ export class StaffComponent {
 	startTime = new FormControl<Date | null>(null);
 	endTime = new FormControl<Date | null>(null);
 	protected readonly store = inject(ScheduleStore);
+	protected readonly dialogService = inject(DialogService);
 
 	constructor() {
 		effect(() => this.store.setStore(this.storeId()));
@@ -55,5 +57,9 @@ export class StaffComponent {
 
 	protected shiftFor(employeeId: number): Shift | undefined {
 		return this.store.shifts().find(s => s.employeeId === employeeId);
+	}
+
+	openEmployeeAvailability(){
+
 	}
 }

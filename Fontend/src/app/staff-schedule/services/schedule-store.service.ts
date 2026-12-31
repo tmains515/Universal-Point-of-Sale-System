@@ -3,7 +3,7 @@ import {MatSnackBar} from '@angular/material/snack-bar';
 import {EmployeeService} from './employee.service';
 import {ShiftService} from './shift.service';
 import {Employee} from '../models/employee';
-import {DayTotal, fromIsoDate, IsoDate, Shift} from '../models/schedule';
+import {combineDateAndTime, DayTotal, fromIsoDate, IsoDate, Shift} from '../models/schedule';
 import {map, switchMap, tap} from 'rxjs';
 
 
@@ -153,7 +153,7 @@ export class ScheduleStore {
 		if (storeId === null || date === null) return;
 
 		this.savingFor.set(employeeId);
-		this.shiftService.assign(storeId, employeeId, start, end).subscribe({
+		this.shiftService.assign(storeId, employeeId, combineDateAndTime(date, start), combineDateAndTime(date, end)).subscribe({
 			next: () => {
 				this.savingFor.set(null);
 				this.refresh();
